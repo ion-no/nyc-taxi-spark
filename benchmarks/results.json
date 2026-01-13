@@ -1,0 +1,62 @@
+{
+  "environment": {
+    "trips": 41169720,
+    "files": 12,
+    "runs_per_variant": 3,
+    "spark": "4.3.0",
+    "java": "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "python": "3.13.14",
+    "os": "Windows-11-10.0.26200-SP0",
+    "logical_cores": 16,
+    "driver_memory": "6g"
+  },
+  "derived_fields": [
+    {
+      "variant": "Python UDF, row at a time",
+      "runs_s": [
+        67.8,
+        63.9,
+        63.8
+      ],
+      "best_s": 63.8
+    },
+    {
+      "variant": "built-in Spark expressions",
+      "runs_s": [
+        1.2,
+        0.9,
+        0.8
+      ],
+      "best_s": 0.8
+    }
+  ],
+  "pipeline": [
+    {
+      "variant": "baseline: shuffle join, no cache",
+      "runs_s": [
+        188.6,
+        252.8,
+        246.7
+      ],
+      "best_s": 188.6
+    },
+    {
+      "variant": "+ broadcast join for zones",
+      "runs_s": [
+        66.3,
+        66.1,
+        69.5
+      ],
+      "best_s": 66.1
+    },
+    {
+      "variant": "+ cache cleaned trips",
+      "runs_s": [
+        86.5,
+        83.8,
+        84.8
+      ],
+      "best_s": 83.8
+    }
+  ]
+}

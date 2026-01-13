@@ -1,0 +1,9 @@
+[project]
+name = "nyc-taxi-spark"
+version = "0.1.0"
+description = "Batch analytics over 41M NYC yellow taxi trips (2024) with Apache Spark"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
